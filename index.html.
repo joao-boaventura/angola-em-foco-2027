@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10213f">
+<title>ANGOLA EM FOCO 2027</title>
+<style>
+:root{--navy:#10213f;--blue:#1c3764;--gold:#e5bd52;--ink:#182338;--muted:#68758b;--paper:#f3f5f8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(125deg,#0d1b34,#234678);color:#fff;padding:22px max(18px,calc((100% - 1100px)/2)) 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;letter-spacing:.06em;font-size:clamp(20px,4vw,28px)}.brand span{color:var(--gold)}
+.pill{border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-size:12px;color:#e8eef8}
+.hero{max-width:1100px;margin:24px auto 0}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0 0 10px}.hero p{color:#dce5f3;max-width:650px;line-height:1.55;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:var(--gold);color:#182338}.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff55}
+main{max-width:1100px;margin:24px auto;padding:0 16px}.notice{background:#fff8e5;border:1px solid #eedb9c;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;color:#594a20}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.panel,.card{background:#fff;border:1px solid #e4e8ef;border-radius:15px;padding:16px}.stat strong{font-size:23px;display:block;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select{border:1px solid #d7deea;background:#fff;border-radius:10px;padding:12px;font:inherit;min-width:180px;flex:1}
+h2{font-size:21px;margin:24px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.card{padding:0;overflow:hidden}.cardhead{height:95px;background:linear-gradient(120deg,#e9eef6,#d8e1ef);display:flex;align-items:center;justify-content:center;color:#536681;font-size:12px;letter-spacing:.08em;font-weight:800}.cardbody{padding:15px}.tag{display:inline-block;background:#eef2f8;color:#465773;padding:4px 8px;border-radius:20px;font-size:11px}.card h3{margin:10px 0 5px}.card p{font-size:13px;color:var(--muted);line-height:1.45;min-height:38px}.cardbuttons{display:flex;gap:8px;flex-wrap:wrap}.like{background:#fceef0;color:#9b3347}.share{background:#eaf2ff;color:#234b83}.outline{background:#f1f3f7;color:#34445f}
+.sectiongrid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel p,.panel li{font-size:14px;line-height:1.55;color:#526078}.panel ul{padding-left:19px}.candidate{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #edf0f4}.avatar{width:48px;height:48px;border-radius:50%;background:#e9edf4;display:grid;place-items:center;color:#5a6980;font-weight:800}
+footer{margin-top:32px;background:#0d1b34;color:#dbe4f2;padding:24px 16px;text-align:center;font-size:12px;line-height:1.6}
+@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.sectiongrid{grid-template-columns:1fr}.stat:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="brand">ANGOLA <span>EM FOCO</span> 2027</div><div class="pill">PLATAFORMA CÍVICA INDEPENDENTE</div></div>
+  <div class="hero">
+    <h1>Conhecer. Comparar.<br>Participar.</h1>
+    <p>Um espaço digital de informação eleitoral para conhecer partidos, acompanhar candidaturas confirmadas e consultar propostas com fontes verificáveis.</p>
+    <div class="actions">
+      <a class="btn primary" href="#partidos">Explorar partidos ↓</a>
+      <button class="btn secondary" onclick="sharePage()">Partilhar plataforma</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="notice"><strong>Protótipo demonstrativo:</strong> os cartões abaixo são exemplos de interface, não representam partidos, candidatos, apoios ou dados eleitorais oficiais. Os gostos desta demonstração ficam apenas neste navegador. A publicação real exige validação das fontes, autorização para imagens e revisão jurídica.</div>
+  <div class="stats">
+    <div class="stat"><strong id="partyCount">0</strong><span>Perfis demonstrativos</span></div>
+    <div class="stat"><strong id="likesCount">0</strong><span>Gostos neste dispositivo</span></div>
+    <div class="stat"><strong>2027</strong><span>Ano eleitoral previsto</span></div>
+  </div>
+  <h2 id="partidos">Partidos e organizações políticas</h2>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Pesquisar partido ou sigla..." aria-label="Pesquisar">
+    <select id="filter" aria-label="Filtrar perfis"><option value="todos">Todos os perfis</option><option value="exemplo">Exemplos de demonstração</option></select>
+  </div>
+  <div class="grid" id="partyGrid"></div>
+  <div class="sectiongrid">
+    <section class="panel">
+      <h2>Como garantimos informação responsável</h2>
+      <ul>
+        <li>Identificar a fonte e a data de cada informação.</li>
+        <li>Distinguir dirigentes partidários de candidatos oficialmente confirmados.</li>
+        <li>Publicar propostas a partir de documentos ou declarações verificáveis.</li>
+        <li>Corrigir informação incorreta e disponibilizar canal de contacto.</li>
+        <li>Não apresentar gostos ou sondagens informais como intenção de voto ou resultado eleitoral.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Área de candidatos</h2>
+      <div class="candidate"><div class="avatar">?</div><div><strong>Perfis por confirmar</strong><br><small>Serão adicionados após confirmação documental.</small></div></div>
+      <p>Os perfis públicos incluirão biografia, partido, situação da candidatura, propostas e ligações para fontes originais.</p>
+    </section>
+  </div>
+  <section class="panel" style="margin-top:14px">
+    <h2>Sobre o projeto</h2>
+    <p><strong>ANGOLA EM FOCO 2027</strong> é um projeto independente de informação e participação cívica. Não representa a CNE, qualquer partido, candidatura ou órgão do Estado.</p>
+    <p>Contacto editorial: <em>a configurar antes do lançamento público</em>.</p>
+  </section>
+</main>
+<footer>ANGOLA EM FOCO 2027 · Protótipo inicial<br>Informação cívica, pluralismo, transparência e respeito pela privacidade.</footer>
+<script>
+const demo = [
+ {id:1,name:"Perfil demonstrativo 01",sigla:"EXEMPLO A",desc:"Cartão de demonstração para testar apresentação de partidos e organizações.",kind:"exemplo"},
+ {id:2,name:"Perfil demonstrativo 02",sigla:"EXEMPLO B",desc:"Espaço reservado para dados institucionais confirmados e fontes oficiais.",kind:"exemplo"},
+ {id:3,name:"Perfil demonstrativo 03",sigla:"EXEMPLO C",desc:"Modelo de perfil com ligações públicas, histórico e documentação.",kind:"exemplo"}
+];
+const liked = new Set();
+const grid=document.getElementById("partyGrid");
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const items=demo.filter(x=>(x.name+" "+x.sigla).toLowerCase().includes(q));
+ grid.innerHTML=items.map(x=>`<article class="card"><div class="cardhead">ESPAÇO PARA SÍMBOLO OFICIAL</div><div class="cardbody"><span class="tag">Demonstração</span><h3>${x.name}</h3><strong>${x.sigla}</strong><p>${x.desc}</p><div class="cardbuttons"><button class="btn like" onclick="toggleLike(${x.id})">${liked.has(x.id)?"♥ Gostei":"♡ Gosto"} (${liked.has(x.id)?1:0})</button><button class="btn share" onclick="shareProfile('${x.name}')">Partilhar</button><button class="btn outline" onclick="alert('O perfil completo será disponibilizado após validação dos dados e das fontes.')">Ver perfil</button></div></div></article>`).join("") || "<p>Nenhum perfil encontrado.</p>";
+ document.getElementById("partyCount").textContent=demo.length;
+ document.getElementById("likesCount").textContent=liked.size;
+}
+function toggleLike(id){liked.has(id)?liked.delete(id):liked.add(id);render()}
+async function sharePage(){
+ const data={title:"ANGOLA EM FOCO 2027",text:"Conhecer. Comparar. Participar.",url:location.href};
+ if(navigator.share){try{await navigator.share(data)}catch(e){}}
+ else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert("Ligação copiada. Já pode partilhar no Facebook ou WhatsApp.")}
+ else{prompt("Copie a ligação:",location.href)}
+}
+async function shareProfile(name){
+ const text="Conheça "+name+" na plataforma ANGOLA EM FOCO 2027: "+location.href;
+ if(navigator.share){try{await navigator.share({title:name,text,url:location.href})}catch(e){}}
+ else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert("Texto de partilha copiado.")}
+ else{prompt("Copie o texto:",text)}
+}
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
